@@ -1,0 +1,322 @@
+// ==========================================
+// PROGRAMAS - Elite Point Basketball Academy
+// ==========================================
+
+@import 'variables';
+@import 'mixins';
+
+// Programs Header
+.programs-header {
+  @include section-padding;
+  text-align: center;
+
+  .section-title {
+    @include section-title;
+    text-align: center;
+
+    &::after {
+      margin: $spacing-sm auto 0;
+    }
+  }
+
+  .section-subtitle {
+    color: $color-gris;
+    font-size: $fs-h4;
+    max-width: 700px;
+    margin: 0 auto $spacing-xl;
+    line-height: 1.7;
+  }
+}
+
+// Programs Grid (Flexbox)
+.programs-grid {
+  @include flex-wrap;
+  gap: $spacing-lg;
+  justify-content: center;
+  padding-bottom: $spacing-xxl;
+
+  .program-card {
+    @include card-base;
+    flex: 1 1 300px;
+    max-width: 380px;
+    padding: $spacing-xl;
+    text-align: center;
+    height: 100%;
+    border-top: 4px solid transparent;
+    transition: all $transition-normal;
+
+    &:hover {
+      border-top-color: $color-principal;
+
+      .program-icon {
+        transform: scale(1.15) rotate(5deg);
+        @include gradient-orange;
+        color: $color-blanco;
+      }
+    }
+
+    .program-icon {
+      @include flex-center;
+      width: 90px;
+      height: 90px;
+      border-radius: $radius-round;
+      background-color: rgba($color-principal, 0.1);
+      color: $color-principal;
+      font-size: 2.5rem;
+      margin: 0 auto $spacing-md;
+      transition: all $transition-normal;
+    }
+
+    h3 {
+      @include heading-style;
+      font-size: $fs-h4;
+      margin-bottom: $spacing-sm;
+    }
+
+    p {
+      color: $color-gris;
+      line-height: 1.7;
+      margin-bottom: $spacing-md;
+    }
+
+    .program-features {
+      list-style: none;
+      padding: 0;
+      text-align: left;
+      margin-bottom: $spacing-md;
+
+      li {
+        padding: $spacing-xs 0;
+        border-bottom: 1px solid $color-gris-claro;
+        display: flex;
+        align-items: center;
+        gap: $spacing-xs;
+        color: $color-texto;
+
+        &:last-child {
+          border-bottom: none;
+        }
+
+        i {
+          color: $color-principal;
+          font-size: 0.9rem;
+        }
+      }
+    }
+
+    .program-price {
+      @include heading-style;
+      font-size: $fs-h3;
+      color: $color-principal;
+      margin-bottom: $spacing-sm;
+
+      span {
+        font-size: $fs-small;
+        color: $color-gris;
+        font-weight: 400;
+        text-transform: none;
+        letter-spacing: 0;
+      }
+    }
+
+    .btn-program {
+      @include btn-primary;
+      width: 100%;
+    }
+  }
+}
+
+// Training Plans
+.training-plans {
+  @include gradient-dark;
+  color: $color-blanco;
+  @include section-padding;
+
+  .section-title {
+    @include section-title-white;
+    text-align: center;
+
+    &::after {
+      margin: $spacing-sm auto 0;
+    }
+  }
+
+  .plans-grid {
+    @include flex-wrap;
+    gap: $spacing-lg;
+    justify-content: center;
+
+    .plan-card {
+      flex: 1 1 280px;
+      max-width: 350px;
+      background-color: rgba($color-blanco, 0.05);
+      border: 1px solid rgba($color-blanco, 0.1);
+      border-radius: $radius-lg;
+      padding: $spacing-xl;
+      text-align: center;
+      transition: all $transition-normal;
+      position: relative;
+      overflow: hidden;
+
+      &.featured {
+        border-color: $color-principal;
+        transform: scale(1.05);
+
+        .plan-badge {
+          position: absolute;
+          top: 20px;
+          right: -30px;
+          @include gradient-orange;
+          color: $color-blanco;
+          padding: 5px 40px;
+          font-size: $fs-small;
+          @include heading-style;
+          letter-spacing: 1px;
+          transform: rotate(45deg);
+        }
+      }
+
+      &:hover {
+        transform: translateY(-5px);
+        background-color: rgba($color-principal, 0.1);
+      }
+
+      &.featured:hover {
+        transform: scale(1.05) translateY(-5px);
+      }
+
+      h3 {
+        @include heading-style;
+        font-size: $fs-h3;
+        margin-bottom: $spacing-md;
+      }
+
+      .plan-price {
+        @include heading-style;
+        font-size: $fs-h1;
+        color: $color-principal;
+        margin-bottom: $spacing-md;
+
+        span {
+          font-size: $fs-small;
+          color: $color-texto-claro;
+          font-weight: 400;
+          text-transform: none;
+          letter-spacing: 0;
+        }
+      }
+
+      .plan-features {
+        list-style: none;
+        padding: 0;
+        margin-bottom: $spacing-lg;
+
+        li {
+          padding: $spacing-xs 0;
+          border-bottom: 1px solid rgba($color-blanco, 0.1);
+          color: $color-texto-claro;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: $spacing-xs;
+
+          &:last-child {
+            border-bottom: none;
+          }
+
+          i {
+            color: $color-principal;
+          }
+        }
+      }
+
+      .btn-plan {
+        @include btn-primary;
+        width: 100%;
+      }
+    }
+  }
+}
+
+// FAQ Section
+.faq-section {
+  @include section-padding;
+
+  .section-title {
+    @include section-title;
+    text-align: center;
+
+    &::after {
+      margin: $spacing-sm auto 0;
+    }
+  }
+
+  .accordion-item {
+    border: none;
+    margin-bottom: $spacing-sm;
+    border-radius: $radius-md !important;
+    overflow: hidden;
+    box-shadow: $shadow-sm;
+
+    .accordion-button {
+      @include heading-style;
+      font-size: $fs-body;
+      padding: $spacing-md $spacing-lg;
+      color: $color-secundario;
+      background-color: $color-blanco;
+      box-shadow: none;
+
+      &:not(.collapsed) {
+        @include gradient-orange;
+        color: $color-blanco;
+
+        &::after {
+          filter: brightness(0) invert(1);
+        }
+      }
+
+      &::after {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23F57C00'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+        width: 1.25rem;
+        height: 1.25rem;
+      }
+    }
+
+    .accordion-body {
+      padding: $spacing-md $spacing-lg;
+      color: $color-texto;
+      line-height: 1.7;
+    }
+  }
+}
+
+// Responsive
+@include respond-to('tablet') {
+  .programs-grid {
+    flex-direction: column;
+    align-items: center;
+
+    .program-card {
+      max-width: 100%;
+    }
+  }
+
+  .training-plans .plans-grid .plan-card.featured {
+    transform: none;
+  }
+}
+
+@include respond-to('mobile') {
+  .programs-grid .program-card {
+    padding: $spacing-lg;
+  }
+
+  .training-plans .plans-grid {
+    flex-direction: column;
+    align-items: center;
+
+    .plan-card {
+      max-width: 100%;
+    }
+  }
+}

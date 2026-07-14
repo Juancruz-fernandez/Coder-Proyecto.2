@@ -1,0 +1,190 @@
+// ==========================================
+// MIXINS - Elite Point Basketball Academy
+// ==========================================
+
+@import 'variables';
+
+// Flexbox centrado
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+@mixin flex-wrap {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+// Botones
+@mixin btn-primary {
+  display: inline-block;
+  padding: 12px 32px;
+  background-color: $color-principal;
+  color: $color-blanco;
+  border: 2px solid $color-principal;
+  border-radius: $radius-md;
+  font-family: $font-heading;
+  font-size: $fs-body;
+  font-weight: 600;
+  text-transform: uppercase;
+  text-decoration: none;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all $transition-normal;
+
+  &:hover {
+    background-color: transparent;
+    color: $color-principal;
+    transform: translateY(-2px);
+    box-shadow: $shadow-orange;
+  }
+}
+
+@mixin btn-outline {
+  @include btn-primary;
+  background-color: transparent;
+  color: $color-principal;
+
+  &:hover {
+    background-color: $color-principal;
+    color: $color-blanco;
+  }
+}
+
+@mixin btn-white {
+  @include btn-primary;
+  background-color: $color-blanco;
+  color: $color-secundario;
+  border-color: $color-blanco;
+
+  &:hover {
+    background-color: transparent;
+    color: $color-blanco;
+  }
+}
+
+// Tarjetas
+@mixin card-base {
+  background-color: $color-blanco;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-md;
+  overflow: hidden;
+  transition: all $transition-normal;
+
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: $shadow-lg;
+  }
+}
+
+@mixin card-dark {
+  @include card-base;
+  background-color: $color-gris-oscuro;
+  color: $color-blanco;
+}
+
+// Secciones
+@mixin section-padding {
+  padding: $spacing-xxl 0;
+}
+
+@mixin section-dark {
+  background-color: $color-secundario;
+  color: $color-blanco;
+}
+
+@mixin section-gray {
+  background-color: #f8f9fa;
+}
+
+// Tipografía
+@mixin heading-style {
+  font-family: $font-heading;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+@mixin section-title {
+  @include heading-style;
+  font-size: $fs-h2;
+  color: $color-secundario;
+  margin-bottom: $spacing-lg;
+  position: relative;
+
+  &::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background-color: $color-principal;
+    margin-top: $spacing-sm;
+  }
+}
+
+@mixin section-title-white {
+  @include section-title;
+  color: $color-blanco;
+
+  &::after {
+    background-color: $color-principal;
+  }
+}
+
+// Responsive
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == 'mobile' {
+    @media (max-width: $bp-mobile) { @content; }
+  } @else if $breakpoint == 'tablet' {
+    @media (max-width: $bp-tablet) { @content; }
+  } @else if $breakpoint == 'desktop' {
+    @media (max-width: $bp-desktop) { @content; }
+  } @else if $breakpoint == 'wide' {
+    @media (max-width: $bp-wide) { @content; }
+  }
+}
+
+// Overlay oscuro para imágenes
+@mixin overlay-dark($opacity: 0.6) {
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, $opacity);
+    z-index: 1;
+  }
+}
+
+// Gradientes
+@mixin gradient-orange {
+  background: linear-gradient(135deg, $color-principal 0%, $color-acento 100%);
+}
+
+@mixin gradient-dark {
+  background: linear-gradient(135deg, $color-secundario 0%, $color-gris-oscuro 100%);
+}
+
+// Texto con degradado
+@mixin text-gradient {
+  background: linear-gradient(135deg, $color-principal, $color-acento);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}

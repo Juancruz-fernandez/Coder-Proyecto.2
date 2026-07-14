@@ -1,0 +1,141 @@
+// ==========================================
+// HEADER - Elite Point Basketball Academy
+// ==========================================
+
+@import 'variables';
+@import 'mixins';
+
+// Navbar
+.navbar {
+  padding: 15px 0;
+  transition: all $transition-normal;
+  background-color: transparent;
+  z-index: $z-navbar;
+
+  &.scrolled {
+    background-color: rgba($color-secundario, 0.95);
+    box-shadow: $shadow-md;
+    padding: 10px 0;
+  }
+
+  .navbar-brand {
+    @include heading-style;
+    font-size: 1.5rem;
+    color: $color-blanco !important;
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      @include gradient-orange;
+      @include flex-center;
+      border-radius: $radius-md;
+      font-size: 1.2rem;
+    }
+
+    span {
+      color: $color-principal;
+    }
+  }
+
+  .navbar-toggler {
+    border: 2px solid $color-principal;
+    padding: 8px 12px;
+
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23F57C00' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+  }
+
+  .nav-link {
+    @include heading-style;
+    font-size: $fs-small;
+    color: $color-blanco !important;
+    padding: 8px 16px !important;
+    letter-spacing: 2px;
+    position: relative;
+    transition: color $transition-fast;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background-color: $color-principal;
+      transition: all $transition-normal;
+      transform: translateX(-50%);
+    }
+
+    &:hover,
+    &.active {
+      color: $color-principal !important;
+
+      &::after {
+        width: 80%;
+      }
+    }
+  }
+}
+
+// Page Header (para páginas internas)
+.page-header {
+  @include overlay-dark(0.7);
+  @include flex-center;
+  min-height: 40vh;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  text-align: center;
+
+  .page-header-content {
+    position: relative;
+    z-index: 2;
+    color: $color-blanco;
+
+    h1 {
+      @include heading-style;
+      font-size: $fs-h1;
+      margin-bottom: $spacing-sm;
+
+      span {
+        color: $color-principal;
+      }
+    }
+
+    p {
+      font-size: $fs-h4;
+      color: $color-texto-claro;
+    }
+
+    .breadcrumb {
+      justify-content: center;
+      background: none;
+      margin-bottom: 0;
+
+      .breadcrumb-item {
+        color: $color-texto-claro;
+
+        a {
+          color: $color-principal;
+          text-decoration: none;
+
+          &:hover {
+            text-decoration: underline;
+          }
+        }
+
+        &.active {
+          color: $color-blanco;
+        }
+      }
+
+      .breadcrumb-item + .breadcrumb-item::before {
+        color: $color-texto-claro;
+      }
+    }
+  }
+}

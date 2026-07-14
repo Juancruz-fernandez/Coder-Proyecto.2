@@ -1,0 +1,190 @@
+// ==========================================
+// FOOTER - Elite Point Basketball Academy
+// ==========================================
+
+@import 'variables';
+@import 'mixins';
+
+.footer {
+  @include gradient-dark;
+  color: $color-texto-claro;
+  padding: $spacing-xxl 0 0;
+
+  .footer-content {
+    @include flex-wrap;
+    gap: $spacing-xl;
+    justify-content: space-between;
+  }
+
+  .footer-brand {
+    max-width: 350px;
+
+    .footer-logo {
+      @include heading-style;
+      font-size: 1.5rem;
+      color: $color-blanco;
+      margin-bottom: $spacing-sm;
+      display: flex;
+      align-items: center;
+      gap: $spacing-xs;
+
+      span {
+        color: $color-principal;
+      }
+    }
+
+    p {
+      line-height: 1.8;
+      margin-bottom: $spacing-md;
+    }
+  }
+
+  .footer-links {
+    h4 {
+      @include heading-style;
+      color: $color-blanco;
+      font-size: $fs-h4;
+      margin-bottom: $spacing-md;
+      position: relative;
+
+      &::after {
+        content: '';
+        display: block;
+        width: 40px;
+        height: 3px;
+        background-color: $color-principal;
+        margin-top: $spacing-xs;
+      }
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+
+      li {
+        margin-bottom: $spacing-xs;
+
+        a {
+          color: $color-texto-claro;
+          text-decoration: none;
+          transition: all $transition-fast;
+          display: flex;
+          align-items: center;
+          gap: $spacing-xs;
+
+          &:hover {
+            color: $color-principal;
+            padding-left: 5px;
+          }
+        }
+      }
+    }
+  }
+
+  .footer-contact {
+    h4 {
+      @include heading-style;
+      color: $color-blanco;
+      font-size: $fs-h4;
+      margin-bottom: $spacing-md;
+      position: relative;
+
+      &::after {
+        content: '';
+        display: block;
+        width: 40px;
+        height: 3px;
+        background-color: $color-principal;
+        margin-top: $spacing-xs;
+      }
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: $spacing-sm;
+      margin-bottom: $spacing-sm;
+
+      i {
+        color: $color-principal;
+        font-size: 1.1rem;
+        margin-top: 3px;
+      }
+
+      p {
+        margin: 0;
+        line-height: 1.6;
+      }
+    }
+  }
+
+  .footer-social {
+    @include flex-center;
+    gap: $spacing-sm;
+    margin-top: $spacing-md;
+
+    a {
+      @include flex-center;
+      width: 42px;
+      height: 42px;
+      border-radius: $radius-round;
+      background-color: rgba($color-blanco, 0.1);
+      color: $color-blanco;
+      font-size: 1.1rem;
+      transition: all $transition-normal;
+
+      &:hover {
+        @include gradient-orange;
+        transform: translateY(-3px);
+        box-shadow: $shadow-orange;
+      }
+    }
+  }
+
+  .footer-bottom {
+    border-top: 1px solid rgba($color-blanco, 0.1);
+    margin-top: $spacing-xl;
+    padding: $spacing-md 0;
+    text-align: center;
+
+    p {
+      margin: 0;
+      font-size: $fs-small;
+    }
+
+    .heart {
+      color: $color-principal;
+    }
+  }
+}
+
+// Back to top button
+.back-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 48px;
+  height: 48px;
+  @include gradient-orange;
+  color: $color-blanco;
+  border: none;
+  border-radius: $radius-round;
+  @include flex-center;
+  font-size: 1.2rem;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: all $transition-normal;
+  z-index: 999;
+  box-shadow: $shadow-orange;
+
+  &.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: $shadow-lg;
+  }
+}

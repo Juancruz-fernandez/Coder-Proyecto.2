@@ -1,0 +1,147 @@
+// ==========================================
+// MAIN STYLE - Elite Point Basketball Academy
+// ==========================================
+
+// Variables y Mixins
+@import 'variables';
+@import 'mixins';
+
+// Partials
+@import 'header';
+@import 'footer';
+@import 'home';
+@import 'nosotros';
+@import 'programas';
+@import 'instalaciones';
+@import 'contacto';
+
+// ==========================================
+// GLOBAL STYLES
+// ==========================================
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: $font-body;
+  font-size: $fs-body;
+  color: $color-texto;
+  line-height: 1.6;
+  overflow-x: hidden;
+  background-color: $color-blanco;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-heading;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: color $transition-fast;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+ul {
+  list-style: none;
+}
+
+// Utility Classes
+.text-orange {
+  color: $color-principal !important;
+}
+
+.bg-dark-custom {
+  @include gradient-dark;
+}
+
+.bg-orange {
+  @include gradient-orange;
+}
+
+// Section Spacing
+.py-section {
+  @include section-padding;
+}
+
+// Container override
+.container {
+  max-width: 1200px;
+}
+
+// Button utilities
+.btn-orange {
+  @include btn-primary;
+}
+
+.btn-outline-orange {
+  @include btn-outline;
+}
+
+// Animations
+.animate-fade-in {
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+.animate-fade-in-delay-1 {
+  animation: fadeInUp 0.6s ease 0.2s forwards;
+  opacity: 0;
+}
+
+.animate-fade-in-delay-2 {
+  animation: fadeInUp 0.6s ease 0.4s forwards;
+  opacity: 0;
+}
+
+// Selection
+::selection {
+  background-color: $color-principal;
+  color: $color-blanco;
+}
+
+// Scrollbar
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: $color-secundario;
+}
+
+::-webkit-scrollbar-thumb {
+  @include gradient-orange;
+  border-radius: $radius-md;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: $color-acento;
+}
+
+// ==========================================
+// RESPONSIVE UTILITIES
+// ==========================================
+
+@include respond-to('tablet') {
+  .container {
+    padding: 0 $spacing-md;
+  }
+}
+
+@include respond-to('mobile') {
+  .container {
+    padding: 0 $spacing-sm;
+  }
+}

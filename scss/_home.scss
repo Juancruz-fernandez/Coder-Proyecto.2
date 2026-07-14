@@ -1,0 +1,394 @@
+// ==========================================
+// HOME - Elite Point Basketball Academy
+// ==========================================
+
+@import 'variables';
+@import 'mixins';
+
+// Hero Section
+.hero {
+  @include overlay-dark(0.65);
+  min-height: 100vh;
+  @include flex-center;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  text-align: center;
+  color: $color-blanco;
+  position: relative;
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 0 $spacing-md;
+
+    .hero-badge {
+      display: inline-block;
+      @include gradient-orange;
+      padding: $spacing-xs $spacing-md;
+      border-radius: $radius-xl;
+      font-size: $fs-small;
+      @include heading-style;
+      letter-spacing: 3px;
+      margin-bottom: $spacing-lg;
+      animation: fadeInDown 0.8s ease;
+    }
+
+    h1 {
+      @include heading-style;
+      font-size: $fs-h1;
+      margin-bottom: $spacing-md;
+      line-height: 1.2;
+      animation: fadeInUp 0.8s ease;
+
+      span {
+        color: $color-principal;
+      }
+    }
+
+    p {
+      font-size: $fs-h4;
+      color: $color-texto-claro;
+      margin-bottom: $spacing-xl;
+      animation: fadeInUp 1s ease;
+    }
+
+    .hero-buttons {
+      @include flex-center;
+      gap: $spacing-md;
+      flex-wrap: wrap;
+      animation: fadeInUp 1.2s ease;
+    }
+
+    .hero-stats {
+      @include flex-center;
+      gap: $spacing-xl;
+      margin-top: $spacing-xl;
+      flex-wrap: wrap;
+      animation: fadeInUp 1.4s ease;
+
+      .stat-item {
+        text-align: center;
+
+        .stat-number {
+          @include heading-style;
+          font-size: $fs-h1;
+          color: $color-principal;
+          display: block;
+        }
+
+        .stat-label {
+          font-size: $fs-small;
+          color: $color-texto-claro;
+          text-transform: uppercase;
+          letter-spacing: 2px;
+        }
+      }
+    }
+  }
+}
+
+// Section Styles
+.section {
+  @include section-padding;
+
+  .section-title {
+    @include section-title;
+    text-align: center;
+
+    &::after {
+      margin: $spacing-sm auto 0;
+    }
+  }
+
+  .section-subtitle {
+    text-align: center;
+    color: $color-gris;
+    font-size: $fs-h4;
+    max-width: 600px;
+    margin: 0 auto $spacing-xl;
+  }
+}
+
+.section-dark {
+  @include section-dark;
+}
+
+// Benefits Section
+.benefits {
+  .benefit-card {
+    @include card-base;
+    padding: $spacing-xl;
+    text-align: center;
+    height: 100%;
+
+    .benefit-icon {
+      @include flex-center;
+      width: 80px;
+      height: 80px;
+      @include gradient-orange;
+      border-radius: $radius-round;
+      margin: 0 auto $spacing-md;
+      font-size: 2rem;
+      color: $color-blanco;
+      transition: transform $transition-normal;
+
+      &:hover {
+        transform: scale(1.1) rotate(5deg);
+      }
+    }
+
+    h3 {
+      @include heading-style;
+      font-size: $fs-h4;
+      margin-bottom: $spacing-sm;
+    }
+
+    p {
+      color: $color-gris;
+      line-height: 1.7;
+      margin: 0;
+    }
+  }
+}
+
+// Programs Preview
+.programs-preview {
+  @include gradient-dark;
+  color: $color-blanco;
+
+  .section-title {
+    @include section-title-white;
+  }
+
+  .program-card {
+    @include card-dark;
+    padding: $spacing-lg;
+    text-align: center;
+    height: 100%;
+    border: 1px solid rgba($color-blanco, 0.1);
+
+    .program-icon {
+      font-size: 3rem;
+      color: $color-principal;
+      margin-bottom: $spacing-md;
+      transition: transform $transition-normal;
+    }
+
+    &:hover .program-icon {
+      transform: scale(1.2);
+    }
+
+    h3 {
+      @include heading-style;
+      font-size: $fs-h4;
+      margin-bottom: $spacing-sm;
+    }
+
+    p {
+      color: $color-texto-claro;
+      line-height: 1.7;
+      margin-bottom: $spacing-md;
+    }
+
+    .program-link {
+      color: $color-principal;
+      text-decoration: none;
+      @include heading-style;
+      font-size: $fs-small;
+      letter-spacing: 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: $spacing-xs;
+      transition: gap $transition-normal;
+
+      &:hover {
+        gap: $spacing-sm;
+      }
+    }
+  }
+}
+
+// Upcoming Schedule
+.schedule-section {
+  .schedule-table {
+    background-color: $color-blanco;
+    border-radius: $radius-lg;
+    overflow: hidden;
+    box-shadow: $shadow-md;
+
+    .table {
+      margin: 0;
+
+      th {
+        @include gradient-orange;
+        color: $color-blanco;
+        @include heading-style;
+        font-size: $fs-small;
+        letter-spacing: 1px;
+        padding: $spacing-md;
+        border: none;
+      }
+
+      td {
+        padding: $spacing-md;
+        vertical-align: middle;
+        border-color: $color-gris-claro;
+
+        &.program-name {
+          @include heading-style;
+          color: $color-secundario;
+        }
+
+        &.highlight {
+          color: $color-principal;
+          @include heading-style;
+        }
+      }
+
+      tbody tr {
+        transition: background-color $transition-fast;
+
+        &:hover {
+          background-color: rgba($color-principal, 0.05);
+        }
+
+        &:last-child td {
+          border-bottom: none;
+        }
+      }
+    }
+  }
+}
+
+// CTA Section
+.cta-section {
+  @include gradient-orange;
+  @include flex-center;
+  text-align: center;
+  padding: $spacing-xxl 0;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 400px;
+    height: 400px;
+    border-radius: $radius-round;
+    background-color: rgba($color-blanco, 0.1);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -5%;
+    width: 300px;
+    height: 300px;
+    border-radius: $radius-round;
+    background-color: rgba($color-blanco, 0.05);
+  }
+
+  .cta-content {
+    position: relative;
+    z-index: 2;
+    color: $color-blanco;
+
+    h2 {
+      @include heading-style;
+      font-size: $fs-h2;
+      margin-bottom: $spacing-md;
+    }
+
+    p {
+      font-size: $fs-h4;
+      margin-bottom: $spacing-xl;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .btn-cta {
+      @include btn-white;
+      font-size: $fs-h4;
+      padding: 16px 48px;
+    }
+  }
+}
+
+// Animations
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+// Responsive
+@include respond-to('tablet') {
+  .hero .hero-content {
+    h1 {
+      font-size: 2.5rem;
+    }
+
+    .hero-stats {
+      gap: $spacing-lg;
+    }
+  }
+
+  .section {
+    padding: $spacing-xl 0;
+  }
+}
+
+@include respond-to('mobile') {
+  .hero .hero-content {
+    h1 {
+      font-size: 2rem;
+    }
+
+    p {
+      font-size: $fs-body;
+    }
+
+    .hero-buttons {
+      flex-direction: column;
+
+      a {
+        width: 100%;
+      }
+    }
+
+    .hero-stats .stat-item .stat-number {
+      font-size: 2rem;
+    }
+  }
+}

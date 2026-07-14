@@ -1,0 +1,391 @@
+// ==========================================
+// INSTALACIONES - Elite Point Basketball Academy
+// ==========================================
+
+@import 'variables';
+@import 'mixins';
+
+// Facilities Intro
+.facilities-intro {
+  @include section-padding;
+  text-align: center;
+
+  .section-title {
+    @include section-title;
+    text-align: center;
+
+    &::after {
+      margin: $spacing-sm auto 0;
+    }
+  }
+
+  .section-subtitle {
+    color: $color-gris;
+    font-size: $fs-h4;
+    max-width: 700px;
+    margin: 0 auto $spacing-xl;
+    line-height: 1.7;
+  }
+}
+
+// Facilities Grid (CSS Grid)
+.facilities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: $spacing-lg;
+  padding: 0 0 $spacing-xxl;
+
+  .facility-card {
+    @include card-base;
+    overflow: hidden;
+    height: 100%;
+
+    .facility-image {
+      position: relative;
+      overflow: hidden;
+      height: 250px;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform $transition-slow;
+      }
+
+      &:hover img {
+        transform: scale(1.05);
+      }
+
+      .facility-badge {
+        position: absolute;
+        top: $spacing-sm;
+        left: $spacing-sm;
+        @include gradient-orange;
+        color: $color-blanco;
+        padding: $spacing-xs $spacing-sm;
+        border-radius: $radius-md;
+        @include heading-style;
+        font-size: $fs-small;
+        letter-spacing: 1px;
+      }
+    }
+
+    .facility-info {
+      padding: $spacing-lg;
+
+      h3 {
+        @include heading-style;
+        font-size: $fs-h4;
+        margin-bottom: $spacing-sm;
+      }
+
+      p {
+        color: $color-gris;
+        line-height: 1.7;
+        margin-bottom: $spacing-md;
+      }
+
+      .facility-features {
+        display: flex;
+        flex-wrap: wrap;
+        gap: $spacing-xs;
+
+        span {
+          background-color: rgba($color-principal, 0.1);
+          color: $color-principal;
+          padding: $spacing-xs $spacing-sm;
+          border-radius: $radius-md;
+          font-size: $fs-small;
+          @include heading-style;
+          letter-spacing: 1px;
+        }
+      }
+    }
+  }
+}
+
+// Equipment Section
+.equipment-section {
+  @include gradient-dark;
+  color: $color-blanco;
+  @include section-padding;
+
+  .section-title {
+    @include section-title-white;
+    text-align: center;
+
+    &::after {
+      margin: $spacing-sm auto 0;
+    }
+  }
+
+  .equipment-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: $spacing-lg;
+
+    .equipment-item {
+      text-align: center;
+      padding: $spacing-lg;
+      background-color: rgba($color-blanco, 0.05);
+      border-radius: $radius-lg;
+      border: 1px solid rgba($color-blanco, 0.1);
+      transition: all $transition-normal;
+
+      &:hover {
+        background-color: rgba($color-principal, 0.1);
+        border-color: $color-principal;
+        transform: translateY(-5px);
+      }
+
+      .equipment-icon {
+        @include flex-center;
+        width: 70px;
+        height: 70px;
+        @include gradient-orange;
+        border-radius: $radius-round;
+        margin: 0 auto $spacing-md;
+        font-size: 2rem;
+        color: $color-blanco;
+      }
+
+      h4 {
+        @include heading-style;
+        font-size: $fs-h4;
+        margin-bottom: $spacing-sm;
+      }
+
+      p {
+        color: $color-texto-claro;
+        line-height: 1.6;
+        margin: 0;
+        font-size: $fs-small;
+      }
+    }
+  }
+}
+
+// Gallery Grid (CSS Grid)
+.gallery-section {
+  @include section-padding;
+
+  .section-title {
+    @include section-title;
+    text-align: center;
+
+    &::after {
+      margin: $spacing-sm auto 0;
+    }
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 250px;
+    gap: $spacing-sm;
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: $radius-md;
+      cursor: pointer;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform $transition-slow;
+      }
+
+      &:hover img {
+        transform: scale(1.1);
+      }
+
+      &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(transparent 50%, rgba($color-secundario, 0.8));
+        opacity: 0;
+        transition: opacity $transition-normal;
+      }
+
+      &:hover::after {
+        opacity: 1;
+      }
+
+      .gallery-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: $spacing-md;
+        color: $color-blanco;
+        z-index: 2;
+        transform: translateY(20px);
+        opacity: 0;
+        transition: all $transition-normal;
+
+        h4 {
+          @include heading-style;
+          font-size: $fs-body;
+          margin-bottom: $spacing-xs;
+        }
+
+        p {
+          font-size: $fs-small;
+          margin: 0;
+          color: $color-texto-claro;
+        }
+      }
+
+      &:hover .gallery-overlay {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      // Grid items con tamaño especial
+      &:nth-child(1) {
+        grid-column: span 2;
+      }
+
+      &:nth-child(5) {
+        grid-row: span 2;
+      }
+
+      &:nth-child(8) {
+        grid-column: span 2;
+      }
+    }
+  }
+}
+
+// Video Analysis Section
+.video-section {
+  @include section-gray;
+  @include section-padding;
+
+  .video-content {
+    @include flex-center;
+    gap: $spacing-xl;
+
+    .video-text {
+      flex: 1;
+
+      .section-title {
+        @include section-title;
+        text-align: left;
+
+        &::after {
+          margin: $spacing-sm 0 0;
+        }
+      }
+
+      p {
+        color: $color-texto;
+        line-height: 1.8;
+        margin-bottom: $spacing-md;
+      }
+
+      .video-features {
+        list-style: none;
+        padding: 0;
+
+        li {
+          display: flex;
+          align-items: center;
+          gap: $spacing-sm;
+          margin-bottom: $spacing-sm;
+          color: $color-texto;
+
+          i {
+            @include flex-center;
+            width: 30px;
+            height: 30px;
+            @include gradient-orange;
+            color: $color-blanco;
+            border-radius: $radius-round;
+            font-size: 0.8rem;
+          }
+        }
+      }
+    }
+
+    .video-placeholder {
+      flex: 1;
+      @include flex-center;
+      @include gradient-dark;
+      min-height: 300px;
+      border-radius: $radius-lg;
+      position: relative;
+      overflow: hidden;
+
+      .play-button {
+        @include flex-center;
+        width: 80px;
+        height: 80px;
+        @include gradient-orange;
+        border-radius: $radius-round;
+        color: $color-blanco;
+        font-size: 2rem;
+        cursor: pointer;
+        transition: all $transition-normal;
+        box-shadow: $shadow-orange;
+
+        &:hover {
+          transform: scale(1.1);
+          box-shadow: $shadow-lg;
+        }
+      }
+
+      .video-bg-text {
+        position: absolute;
+        @include heading-style;
+        font-size: 8rem;
+        color: rgba($color-blanco, 0.03);
+        white-space: nowrap;
+      }
+    }
+  }
+}
+
+// Responsive
+@include respond-to('tablet') {
+  .facilities-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-section .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 200px;
+
+    .gallery-item {
+      &:nth-child(1),
+      &:nth-child(8) {
+        grid-column: span 1;
+      }
+
+      &:nth-child(5) {
+        grid-row: span 1;
+      }
+    }
+  }
+
+  .video-section .video-content {
+    flex-direction: column;
+  }
+}
+
+@include respond-to('mobile') {
+  .gallery-section .gallery-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 200px;
+  }
+
+  .equipment-section .equipment-grid {
+    grid-template-columns: 1fr;
+  }
+}
